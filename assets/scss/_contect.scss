@@ -1,0 +1,240 @@
+// ...existing code...
+
+// Contact page - header & hero styles (matches provided design)
+$primary-brown: #4B2A1E;
+$accent-orange: #d89876;
+$icon-blue: #1a73e8;
+$hero-overlay: rgba(0, 0, 0, 0.45);
+$white: #fff;
+
+.savana-navbar {
+    background: #fff;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    box-shadow: none;
+    border-bottom: 0;
+    position: relative;
+    z-index: 1000;
+
+    .container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .navbar-logo {
+        display: inline-block;
+        margin-right: auto;
+
+        img {
+            height: 64px;
+            width: auto;
+            display: block;
+        }
+    }
+
+    // center nav for large screens
+    .navbar-nav.mx-auto {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+        padding-left: 0;
+        margin: 0;
+
+        .nav-item {
+            list-style: none;
+
+            .nav-link {
+                color: $primary-brown;
+                font-weight: 400;
+                text-decoration: none;
+                padding: 0.25rem 0;
+                line-height: 1;
+                transition: color .2s ease, font-weight .2s ease;
+
+                &:hover {
+                    color: darken($primary-brown, 6%);
+                }
+
+                &.active {
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+
+    // social icons on right
+    .social-icons {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+
+        a {
+            color: $icon-blue;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: transform .15s ease, opacity .15s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                opacity: 0.9;
+            }
+
+            i {
+                display: block;
+            }
+        }
+    }
+
+    // mobile toggler styling
+    .navbar-toggler {
+        border: 0;
+        background: transparent;
+
+        .navbar-toggler-icon {
+            display: inline-block;
+            width: 28px;
+            height: 2px;
+            background: $primary-brown;
+            position: relative;
+
+            &::before,
+            &::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                width: 28px;
+                height: 2px;
+                background: $primary-brown;
+            }
+
+            &::before {
+                top: -8px;
+            }
+
+            &::after {
+                top: 8px;
+            }
+        }
+    }
+
+    // hide center nav on small screens
+    @media (max-width: 991.98px) {
+        .navbar-nav.mx-auto {
+            display: none;
+        }
+
+        .social-icons {
+            display: none;
+        }
+    }
+}
+
+/* HERO */
+.contact-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 260px;
+    background-position: center;
+    background-size: cover;
+
+    // overlay element (keeps markup simple if overlay div exists or fallback to ::before)
+    &>.overlay {
+        position: absolute;
+        inset: 0;
+        background: $hero-overlay;
+        z-index: 1;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        width: 100%;
+    }
+
+    h1 {
+        color: $white;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 1px;
+        font-size: 56px;
+        line-height: 1;
+        text-transform: none;
+    }
+
+    // breadcrumb styling
+    .breadcrumb {
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+        background: transparent;
+        padding: 0;
+        margin-bottom: 0;
+        gap: 10px;
+
+        .breadcrumb-item {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+
+            & a {
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                transition: opacity .15s ease;
+
+                &:hover {
+                    opacity: 0.85;
+                    text-decoration: underline;
+                }
+            }
+
+            &.active {
+                color: rgba(255, 255, 255, 0.85);
+                opacity: 0.9;
+            }
+        }
+    }
+}
+
+/* Small screens adjustments */
+@media (max-width: 991.98px) {
+    .contact-hero {
+        min-height: 220px;
+
+        h1 {
+            font-size: 36px;
+            padding: 0 1rem;
+        }
+    }
+
+    .savana-navbar {
+        padding-top: .75rem;
+        padding-bottom: .75rem;
+
+        .navbar-logo img {
+            height: 56px;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .contact-hero {
+        h1 {
+            font-size: 28px;
+        }
+    }
+
+    .savana-navbar {
+        .navbar-logo img {
+            height: 48px;
+        }
+    }
+}
+
+// ...existing code...
